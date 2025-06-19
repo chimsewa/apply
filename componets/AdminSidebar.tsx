@@ -1,0 +1,90 @@
+'use client';
+
+import { useState } from 'react';
+import Link from 'next/link';
+import Image from 'next/image';  // Import Image properly
+import {
+  User,
+  LayoutDashboard,
+  Users,
+  Home,
+  Building2,
+  CalendarCheck2,
+  Settings,
+  LogOut,
+  Menu,
+  X,
+  BookOpen,
+  DoorOpen
+} from 'lucide-react';
+
+const adminNavItems = [
+  { label: 'Home', href: '/admin/dashboard', icon: Home },
+  { label: 'Users', href: '/admin/users', icon: Users },
+  { label: 'Group', href: '/admin/groups', icon: Building2 },
+  { label: 'Rooms', href: '/admin/rooms', icon:  DoorOpen },
+  { label: 'All Schedules', href: '/admin/schedules', icon: CalendarCheck2 },
+  { label: 'My Profile', href: '/admin/settings', icon: User },
+  { label: 'Resources', href: '/admin/Resources', icon: BookOpen },
+  { label: 'Settings', href: '/admin/profile', icon: Settings },
+];
+
+export default function AdminSidebar() {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <aside className="w-64 fixed top-0 left-0 h-screen bg-white shadow-md border-r border-gray-200 p-4 overflow-y-auto z-50">
+      {/* Mobile Toggle */}
+      <button
+        className="md:hidden fixed top-4 right-4 z-50 bg-white p-2 rounded shadow"
+        onClick={() => setIsOpen(!isOpen)}
+        aria-label="Toggle Sidebar"
+      >
+        {isOpen ? <X className="w-6 h-6 text-green-800" /> : <Menu className="w-6 h-6 text-green-800" />}
+      </button>
+
+      {/* Sidebar */}
+      <aside
+        className={`
+          fixed top-10 left-0 h-screen w-64 bg-white shadow-md  border-r border-gray-200 px-4  pt-0
+          overflow-y-auto z-40
+          transform transition-transform duration-300
+          ${isOpen ? 'translate-x-0' : '-translate-x-full'}
+          md:translate-x-0
+        `}
+      >
+         {/* Logo */}
+       
+          <Image 
+            src="/logo.jpeg" // Make sure the logo is in /public/mzuni-logo.png
+            width={80}
+            height={40}
+            alt="Mzuzu University Logo"
+            className="mb-6 mx-auto"
+          />
+                     
+       <div className="text-center">
+        
+          <h1 className="font-extrabold text-green-950">Mzuzu University</h1>
+          <p className="text-gray-500 text-sm">Cleaning services management system</p>
+      </div>
+
+          <hr className='mb-2'></hr>
+          
+        <nav className="space-y-4">
+          {adminNavItems.map(({ label, href, icon: Icon }) => (
+            <Link
+              key={href}
+              href={href}
+              className="flex  items-center gap-3 text-green-700 hover:bg-gray-400 font-bold hover:text-white px-3 py-2 rounded-md transition-all"
+              onClick={() => setIsOpen(false)}
+            >
+              <Icon className="w-9 h-6 text-gray-700" />
+              <span className="text-base font-bold">{label}</span>
+            </Link>
+          ))}
+        </nav>
+      </aside>
+    </aside>
+  );
+}
